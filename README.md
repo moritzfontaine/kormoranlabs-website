@@ -4,7 +4,7 @@ The one-page site for [kormoranlabs.com](https://www.kormoranlabs.com): Kormoran
 products, [Minute Studio](https://minute-studio.com) and Reverun.
 
 Plain static files, no build step. `index.html` is the page, `assets/site.css` the styles of every page,
-`reverun/privacy/` and `reverun/support/` the Reverun privacy policy and support page (the URLs for the App Store and Google Play), `legal/` the legal notice (mentions légales; linked from every footer). `blog/` the blog: `blog/index.html` lists the posts, each post is a folder with an `index.html`, `blog/feed.xml` is the Atom feed. GitHub Pages serves
+`reverun/privacy/` and `reverun/support/` the Reverun privacy policy and support page (the URLs for the App Store and Google Play), `reverun/beta/` the TestFlight application form (it opens the visitor's mail app with a message to write@kormoranlabs.com; no form service), `legal/` the legal notice (mentions légales; linked from every footer). `blog/` the blog: `blog/index.html` lists the posts, each post is a folder with an `index.html`, `blog/feed.xml` is the Atom feed. GitHub Pages serves
 the repository root (`CNAME`).
 
 - `favicon.svg`, `favicon.ico`, `apple-touch-icon-180.png`: tab and home-screen icons.
