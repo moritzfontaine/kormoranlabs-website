@@ -328,3 +328,19 @@ footer .label a:hover { color: var(--text); }
 }
 /* Long lines wrap on screen; in the file each field is one line. */
 .post pre code { font-size: 1em; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* The beta application: a short form that writes an email in the visitor's own mail app. */
+.apply { margin: 2.25rem 0 2.5rem; padding: 1.5rem 1.5rem 1.75rem; border: 1px solid var(--hairline); border-radius: 0.75rem; background: var(--panel); }
+.apply .field { margin: 0 0 1.5rem; }
+.apply label { display: block; font-weight: 600; font-size: 1.3rem; line-height: 1.25; margin: 0 0 0.25rem; }
+.apply .hint { margin: 0 0 0.6rem; color: var(--muted); font-weight: 500; font-size: 1.1rem; line-height: 1.4; text-wrap: pretty; }
+.apply input, .apply textarea {
+  display: block; width: 100%; padding: 0.7rem 0.85rem;
+  font: 500 1.2rem/1.45 var(--serif); color: var(--text); background: var(--ground);
+  border: 1px solid var(--hairline); border-radius: 0.5rem;
+}
+.apply textarea { resize: vertical; min-height: 8rem; }
+.apply input:focus-visible, .apply textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+.apply .button { border: 0; cursor: pointer; margin: 0.25rem 0 1rem; }
+.apply .note { font-size: 1.05rem; }
+@media (max-width: 30rem) { .apply { padding: 1.25rem 1rem 1.5rem; } }
