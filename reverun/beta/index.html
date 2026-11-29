@@ -58,10 +58,17 @@
 
     <form class="apply" id="beta-form" action="mailto:write@kormoranlabs.com?subject=Reverun%20beta%20application" method="post" enctype="text/plain">
       <div class="field">
-        <label for="beta-email">Email address for TestFlight</label>
+        <label for="beta-email">Email address for your invitation</label>
         <p class="hint" id="beta-email-hint">TestFlight sends your invitation here. Open it on the iPhone or iPad you'll test on.</p>
         <input id="beta-email" name="email" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" required aria-describedby="beta-email-hint">
       </div>
+      <fieldset class="field choices" id="beta-devices" aria-describedby="beta-devices-hint">
+        <legend>Which devices would you test on?</legend>
+        <p class="hint" id="beta-devices-hint">Choose all that apply. The test runs on iPhone and iPad for now; on Android, we'll write to you when it can be tested there.</p>
+        <label><input type="checkbox" name="device" value="iPhone"> iPhone</label>
+        <label><input type="checkbox" name="device" value="iPad"> iPad</label>
+        <label><input type="checkbox" name="device" value="Android"> Android phone or tablet</label>
+      </fieldset>
       <div class="field">
         <label for="beta-use">How do you see yourself using Reverun?</label>
         <p class="hint" id="beta-use-hint">The routines or checklists you'd put in it: a morning ritual, a shutdown, packing, maintenance, work procedures&hellip;</p>
@@ -71,7 +78,7 @@
       <p class="note" id="beta-status" role="status" aria-live="polite">Sending opens your own mail app with the message ready, so you see everything before it goes. Nothing is sent from this page.</p>
     </form>
 
-    <p>No mail app on this device? Write to <a href="mailto:write@kormoranlabs.com?subject=Reverun%20beta%20application">write@kormoranlabs.com</a> with the same two answers. We use your address only to invite you and to talk about the test; how TestFlight handles your data is in the <a href="/reverun/privacy/#beta-testing">privacy policy</a>.</p>
+    <p>No mail app on this device? Write to <a href="mailto:write@kormoranlabs.com?subject=Reverun%20beta%20application">write@kormoranlabs.com</a> with the same answers. We use your address only to invite you and to talk about the test; how TestFlight handles your data is in the <a href="/reverun/privacy/#beta-testing">privacy policy</a>.</p>
   </div>
 </main>
 
@@ -79,12 +86,20 @@
 (function () {
   var form = document.getElementById('beta-form');
   var status = document.getElementById('beta-status');
+  form.addEventListener('change', function (event) {
+    if (event.target.name === 'device') form.querySelector('input[name="device"]').setCustomValidity('');
+  });
   form.addEventListener('submit', function (event) {
     event.preventDefault();
+    var boxes = form.querySelectorAll('input[name="device"]');
+    var devices = Array.prototype.filter.call(boxes, function (box) { return box.checked; })
+      .map(function (box) { return box.value; });
+    boxes[0].setCustomValidity(devices.length ? '' : 'Choose at least one device.');
     if (!form.reportValidity()) return;
     var email = form.elements.email.value.trim();
     var use = form.elements.use.value.trim();
-    var body = 'Email address for TestFlight: ' + email + '\n\n' +
+    var body = 'Email address for the invitation: ' + email + '\n\n' +
+      'Devices: ' + devices.join(', ') + '\n\n' +
       'How I see myself using Reverun:\n' + use + '\n';
     var href = 'mailto:write@kormoranlabs.com' +
       '?subject=' + encodeURIComponent('Reverun beta application') +
