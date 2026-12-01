@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A playbook for Reverun</title>
+<meta name="description" content="Someone shared a playbook with you. Open it in Reverun to add a copy of your own.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#07090D" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#E9E6DF" media="(prefers-color-scheme: light)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kormoran Labs">
+<meta property="og:title" content="A playbook for Reverun">
+<meta property="og:description" content="Someone shared a playbook with you. Open it in Reverun to add a copy of your own.">
+<meta property="og:image" content="https://www.kormoranlabs.com/assets/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon-180.png">
+<link rel="preload" href="/assets/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+  /* This page only: the shared playbook, read from the link in the browser. */
+  .shared .head { display: flex; align-items: center; gap: 1rem; }
+  .shared .head img { width: 3.5rem; height: 3.5rem; border-radius: 0.8rem; flex: none; }
+  .shared .facts { margin: 0 0 2rem; }
+  .shared .open { margin: 0 0 1rem; }
+  .shared .steps { list-style: none; padding: 0; margin: 0 0 1.5rem; counter-reset: step; }
+  .shared .steps li { counter-increment: step; display: grid; grid-template-columns: 2.5rem 1fr; padding: 0.7rem 0; border-bottom: 1px solid var(--hairline); margin: 0; }
+  .shared .steps li::before { content: counter(step, decimal-leading-zero); font-family: var(--mono); font-size: 0.8rem; color: var(--muted); padding-top: 0.35rem; }
+  .shared .steps .title { display: block; }
+  .shared .steps .more { display: block; color: var(--muted); font-size: 1.05rem; line-height: 1.45; white-space: pre-line; }
+  .shared .steps .tag { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-left: 0.5rem; white-space: nowrap; }
+  .shared h2.section { font-family: var(--mono); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); border: 0; padding: 0; margin: 2rem 0 0.25rem; }
+  .shared [hidden] { display: none; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <clipPath id="kl-water" clipPathUnits="userSpaceOnUse"><path clip-rule="evenodd" d="M0 127 H200 V200 H0 Z M 30 132.4 C 38 134.8 50 137.8 62 139 C 70 140.2 75 144.4 76 151.6 C 77 158.8 79 168.4 82 174.4 C 85 178.6 95 181 102 177.4 L 145 172.6 C 149 172 150 169.3 147 168.1 C 146 169.24 144 169.9 141 169.9 L 106 172.3 C 99 170.8 93 166 93 158.8 C 93 149.2 99 140.8 112 132.4 Z"/></clipPath>
+    <symbol id="kl-mark" viewBox="4 4 192 192">
+      <path style="fill:var(--moon)" d="M184.071 126 A88 88 0 1 0 15.929 126 L30 126 C 38 122 50 117 62 115 C 70 113 75 106 76 94 C 77 82 79 66 82 56 C 85 49 95 45 102 51 L 145 59 C 149 60 150 64.5 147 66.5 C 146 64.6 144 63.5 141 63.5 L 106 59.5 C 99 62 93 70 93 82 C 93 98 99 112 112 126 L184.071 126 Z"/>
+      <path style="fill:var(--moon)" clip-path="url(#kl-water)" d="M18.544 133.3 L181.456 133.3 A88 88 0 0 1 179.982 136.7 L20.018 136.7 A88 88 0 0 1 18.544 133.3 Z M21.874 140.5 L178.126 140.5 A88 88 0 0 1 176.497 143.5 L23.503 143.5 A88 88 0 0 1 21.874 140.5 Z M26.049 147.7 L173.951 147.7 A88 88 0 0 1 172.207 150.3 L27.793 150.3 A88 88 0 0 1 26.049 147.7 Z M31.225 154.9 L168.775 154.9 A88 88 0 0 1 166.96 157.1 L33.04 157.1 A88 88 0 0 1 31.225 154.9 Z M37.6 162.05 L162.4 162.05 A88 88 0 0 1 160.452 163.95 L39.548 163.95 A88 88 0 0 1 37.6 162.05 Z M45.637 169.2 L154.363 169.2 A88 88 0 0 1 152.262 170.8 L47.738 170.8 A88 88 0 0 1 45.637 169.2 Z M56.243 176.35 L143.757 176.35 A88 88 0 0 1 141.406 177.65 L58.594 177.65 A88 88 0 0 1 56.243 176.35 Z M72.22 183.5 L127.78 183.5 A88 88 0 0 1 124.571 184.5 L75.429 184.5 A88 88 0 0 1 72.22 183.5 Z"/>
+      <circle style="fill:var(--accent);fill-opacity:var(--eye-halo)" cx="96" cy="54.5" r="5.5"/>
+      <circle style="fill:var(--accent)" cx="96" cy="54.5" r="2.8"/>
+    </symbol>
+    <!-- Under 40 px: the simplified mark, no scanlines. -->
+    <symbol id="kl-mark-small" viewBox="-2 -2 204 204">
+      <path style="fill:var(--moon)" d="M184.071 126 A88 88 0 1 0 15.929 126 L30 126 C 38 122 50 117 62 115 C 70 113 75 106 76 94 C 77 82 79 66 82 56 C 85 49 95 45 102 51 L 145 59 C 149 60 150 64.5 147 66.5 C 146 64.6 144 63.5 141 63.5 L 106 59.5 C 99 62 93 70 93 82 C 93 98 99 112 112 126 L184.071 126 Z"/>
+      <path style="fill:var(--moon)" d="M18.834 134 A88 88 0 0 0 181.166 134 Z"/>
+      <circle style="fill:var(--accent)" cx="96" cy="54.5" r="5"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Kormoran Labs, home">
+      <svg class="mark" aria-hidden="true"><use href="#kl-mark"/></svg>
+      <span class="wordmark"><span class="k">Kormoran</span><span class="l">Labs</span></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="/#minute-studio">Minute Studio</a>
+      <a href="/#reverun">Reverun</a>
+      <a href="/blog/">Blog</a>
+      <a href="/#feedback">Feedback</a>
+    </nav>
+  </div>
+</header>
+
+<main class="legal shared">
+  <div class="wrap">
+    <div class="head">
+      <img src="/assets/reverun.png" width="56" height="56" alt="">
+      <p class="label">Reverun &middot; <span class="eye">Shared playbook</span></p>
+    </div>
+
+    <div id="playbook" hidden>
+      <h1 id="title"></h1>
+      <p class="label facts" id="facts"></p>
+      <p class="open"><a class="button" id="open" href="#">Open in Reverun <span class="arrow" aria-hidden="true">&rarr;</span></a></p>
+      <p class="note">Adds a copy of your own: change it as you like. Nothing goes back to whoever shared it.</p>
+      <div id="steps"></div>
+      <h2>Don't have Reverun yet?</h2>
+      <p>Reverun is in testing on iPhone and iPad. <a href="/reverun/beta/">Apply for the beta</a>, then come back to this link once it is installed.</p>
+      <p class="note">The playbook travels in the link itself. This page reads it in your browser and sends it nowhere.</p>
+    </div>
+
+    <div id="problem" hidden>
+      <h1 id="problem-title">This link holds no playbook</h1>
+      <p class="summary" id="problem-body">It may have been cut short on the way. Ask for the link again, or copy all of it.</p>
+      <p><a href="/#reverun">What is Reverun?</a></p>
+    </div>
+
+    <noscript>
+      <h1>A playbook for Reverun</h1>
+      <p class="summary">Open this link on the iPhone or iPad where Reverun is installed to add the playbook.</p>
+    </noscript>
+  </div>
+</main>
+
+<script>
+// Reads the playbook packed after the # (JSON, raw DEFLATE, base64url; see src/domain/sharing.ts in the
+// app) and shows it. Everything is written with textContent: a link can come from anyone.
+(function () {
+  var MAX_PAYLOAD = 60000, MAX_UNPACKED = 512 * 1024, FORMAT = 1;
+  var payload = location.hash.slice(1);
+  var byId = function (id) { return document.getElementById(id); };
+  var el = function (tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+  function problem(newer) {
+    if (newer) {
+      byId('problem-title').textContent = 'Made with a newer Reverun';
+      byId('problem-body').textContent = 'Update Reverun, then open this link again to add the playbook.';
+    }
+    byId('problem').hidden = false;
+  }
+
+  function bytesOf(text) {
+    var b64 = text.replace(/-/g, '+').replace(/_/g, '/');
+    while (b64.length % 4) b64 += '=';
+    var raw = atob(b64), out = new Uint8Array(raw.length);
+    for (var i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+    return out;
+  }
+
+  async function unpack(bytes) {
+    var reader = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader();
+    var parts = [], size = 0;
+    for (;;) {
+      var r = await reader.read();
+      if (r.done) break;
+      size += r.value.length;
+      if (size > MAX_UNPACKED) { reader.cancel(); throw new Error('too big'); }
+      parts.push(r.value);
+    }
+    return new TextDecoder().decode(await new Blob(parts).arrayBuffer());
+  }
+
+  var UNITS = { day: ['day', 'Daily'], week: ['week', 'Weekly'], month: ['month', 'Monthly'], year: ['year', 'Yearly'] };
+  var DAYS = ['Sundays', 'Mondays', 'Tuesdays', 'Wednesdays', 'Thursdays', 'Fridays', 'Saturdays'];
+  function describe(s) {
+    if (!s || !UNITS[s.every]) return null;
+    var time = /T(\d\d:\d\d)/.exec(s.anchor || '');
+    var rule;
+    if (s.once) rule = 'Once';
+    else if (s.afterDone) rule = 'Every ' + (s.interval > 1 ? s.interval + ' ' + UNITS[s.every][0] + 's' : UNITS[s.every][0]) + ' after the last run';
+    else if (s.every === 'week' && s.interval === 1 && s.days && s.days.join() === '1,2,3,4,5') rule = 'Weekdays';
+    else if (s.every === 'week' && s.interval === 1 && s.days && s.days.length === 1) rule = DAYS[s.days[0]] || 'Weekly';
+    else rule = s.interval > 1 ? 'Every ' + s.interval + ' ' + UNITS[s.every][0] + 's' : UNITS[s.every][1];
+    return time && !s.afterDone ? rule + ' at ' + time[1] : rule;
+  }
+  function minutes(seconds) {
+    return seconds % 60 === 0 ? seconds / 60 + ' min' : Math.floor(seconds / 60) + ' min ' + (seconds % 60) + ' s';
+  }
+
+  function show(p) {
+    var title = String(p.title || 'Untitled');
+    document.title = title + ' \u00b7 a playbook for Reverun';
+    byId('title').textContent = title;
+    var count = 0;
+    var steps = byId('steps');
+    p.sections.forEach(function (section) {
+      if (section.title) steps.appendChild(el('h2', 'section', String(section.title)));
+      var list = el('ol', 'steps');
+      list.style.counterSet = 'step ' + count;
+      (section.steps || []).forEach(function (step) {
+        count++;
+        var li = el('li'), body = el('div');
+        var t = el('span', 'title', String(step.title || 'Untitled step'));
+        if (step.optional) t.appendChild(el('span', 'tag', 'If needed'));
+        if (step.timer && step.timer.seconds > 0) t.appendChild(el('span', 'tag', minutes(step.timer.seconds)));
+        body.appendChild(t);
+        if (step.note) body.appendChild(el('span', 'more', String(step.note)));
+        li.appendChild(body);
+        list.appendChild(li);
+      });
+      steps.appendChild(list);
+    });
+    var facts = [count + (count === 1 ? ' step' : ' steps')];
+    var schedule = describe(p.schedule);
+    if (schedule) facts.push(schedule);
+    byId('facts').textContent = facts.join(' \u00b7 ');
+    byId('open').href = 'reverun://add#' + payload;
+    byId('playbook').hidden = false;
+  }
+
+  if (!/^[A-Za-z0-9_-]+$/.test(payload) || payload.length > MAX_PAYLOAD || typeof DecompressionStream === 'undefined') return problem(false);
+  unpack(bytesOf(payload)).then(function (text) {
+    var p = JSON.parse(text);
+    if (typeof p !== 'object' || p === null) throw new Error('not a playbook');
+    if (typeof p.v === 'number' && p.v > FORMAT) return problem(true);
+    if (p.v !== FORMAT || !Array.isArray(p.sections)) throw new Error('not a playbook');
+    show(p);
+  }).catch(function () { problem(false); });
+})();
+</script>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Kormoran Labs, home">
+      <svg class="mark" aria-hidden="true"><use href="#kl-mark-small"/></svg>
+      <span class="wordmark"><span class="k">Kormoran</span><span class="l">Labs</span></span>
+    </a>
+    <p class="label">&copy; 2026 Kormoran Labs &middot; <a href="mailto:write@kormoranlabs.com">write@kormoranlabs.com</a> &middot; <a href="/blog/">Blog</a> &middot; <a href="/reverun/privacy/">Reverun privacy</a> &middot; <a href="/legal/">Legal notice</a></p>
+  </div>
+</footer>
+</body>
+</html>

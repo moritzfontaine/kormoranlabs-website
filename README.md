@@ -4,9 +4,16 @@ The one-page site for [kormoranlabs.com](https://www.kormoranlabs.com): Kormoran
 products, [Minute Studio](https://minute-studio.com) and Reverun.
 
 Plain static files, no build step. `index.html` is the page, `assets/site.css` the styles of every page,
-`reverun/privacy/` and `reverun/support/` the Reverun privacy policy and support page (the URLs for the App Store and Google Play), `reverun/beta/` the TestFlight application form (it opens the visitor's mail app with a message to write@kormoranlabs.com; no form service), `legal/` the legal notice (mentions légales; linked from every footer). `blog/` the blog: `blog/index.html` lists the posts, each post is a folder with an `index.html`, `blog/feed.xml` is the Atom feed. GitHub Pages serves
+`reverun/privacy/` and `reverun/support/` the Reverun privacy policy and support page (the URLs for the App Store and Google Play), `reverun/beta/` the TestFlight application form (it opens the visitor's mail app with a message to write@kormoranlabs.com; no form service), `reverun/add/` the page a shared playbook's link opens (see below), `legal/` the legal notice (mentions légales; linked from every footer). `blog/` the blog: `blog/index.html` lists the posts, each post is a folder with an `index.html`, `blog/feed.xml` is the Atom feed. GitHub Pages serves
 the repository root (`CNAME`).
 
+- `reverun/add/` and `.well-known/apple-app-site-association`: a playbook shared from Reverun is a link to
+  `https://www.kormoranlabs.com/reverun/add/#<playbook>`, the playbook packed after the `#` (JSON, raw DEFLATE,
+  base64url; the format is `src/domain/sharing.ts` in the app's repository). Browsers never send what follows the `#`,
+  so the playbook never reaches this site. With Reverun installed, iOS hands the link to the app (the association file
+  names the paths); otherwise the page reads the playbook in the browser, lists its steps and offers "Open in Reverun"
+  (`reverun://add#…`) and the beta. `.nojekyll` lets GitHub Pages serve `.well-known/`, which Jekyll would leave out.
+  Android needs `.well-known/assetlinks.json` with the app's signing certificate (SHA-256) once there is an Android build.
 - `favicon.svg`, `favicon.ico`, `apple-touch-icon-180.png`: tab and home-screen icons.
 - `assets/brand/`: the logo pack v1 (marks, lockups, colours and rules in `README.txt`).
 - `assets/minute-studio.png`, `assets/reverun.png`: the products' app icons.
