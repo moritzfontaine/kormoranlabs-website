@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["W8K79TFCY4.app.reverun"],
+        "components": [
+          { "/": "/reverun/add", "comment": "A playbook shared from Reverun: the app adds a copy" },
+          { "/": "/reverun/add/*", "comment": "The same, with the trailing slash the app writes" }
+        ]
+      }
+    ]
+  }
+}
