@@ -1,0 +1,181 @@
+{
+  "topics": { "work": "Work", "home": "Home", "personal": "Personal", "travel": "Travel" },
+  "playbooks": [
+    {
+      "topic": "work",
+      "featured": true,
+      "blurb": "Close the day so work stays at work, with three minutes of breathing at the end.",
+      "link": "https://www.kormoranlabs.com/reverun/add/#bVTbbts4EP2VgZ52ATWwk-1evE8Lo1gssE2BtkAfijzQ0khiTXEIkrLiBgbyGwXan8uX9AxtNE7bF1sShzNnzjkzd9WuWi3rKtvsuFpVL3xL0tEscduaPaVhyq3Mvqor24hHwCaKjHg1kQ1e3yEQb4mbbMWnavX-7luutQl5iqzHmcPTs2vJTPPAkWkvE6UsITBKe5LAnrJJ24SLHmGIfuWZnMVP4FjOaLZ5oDwweb7NuM7hgv7B_9TuqZMJXeTBZDIE1E1kFAvOeBxFmnxnvU0DypUytGWg02QjdVFG8qbvre8LMGcyx-pQPyJ_MYa817NIA5uWrM9yfC3AnE35Efj_IonJtmxSTQHJbWI85QH5UVLIiWxpChdPSvwriIgy9cMxsfUbuSWDpkZOyfR8Rs1rDm5fU2rQz-SY0OAcLfpV2cAwSLCJptizzxf0X8Z3Tv7h_lOmwexYMUDJZqCPHOUpjJdmi3NwXBoDdbOJbeHRKz2Rd5bnRyTXQF34LAoq01ngob8hwajxeE40mltaPj8Fqprqsl8ijwIsy2-ViHcc93S1IFxVQ5aqUGxkzsrdr9Xh5hzrWxklRlE4P5ptPXCzBZpjCHpP1BjHvjVPpYVaWwKQ-J2ehfriH-Wz3G8npiSYiPP766HIjTaErqgX49KJh2PlkkcJ7WxEVs3_XRtrhwQ_70FPyAQ4tWQxG_WRhd01Ycua6izRG9D6cP_5zWl-VYPgMAYP918eFVsbR9c8B4nHpjp7C4rDEA1KlfnJ7NBDYQNCtGUvqJ-UJLipw4CVT3lQt2Ytw3BbOM5NDY-Ua5ogsevKSBkHwwE3HNtsUa9IXSbiJ_YzOgnMWn3KSL3B3RJLL7m12ejWOWuokFTg8h7RylTH7E6bRpk6JoA4OIa1SuxG2n3ppkx80bCTZgLBrRxH5cPU9lzjD7L1QhtT_EQoa5vTqkCakhposh2xNFZ3uhbFtxBy-ecCoupeAspefF8dIPwNvp3mVqMLETifmXWnYrFw3BlX9rPxzSDIWV0uLn9_tlw-u_zr7fKP1WKBQB0seGVZX9ZX9W_185vD4Ss"
+    },
+    {
+      "topic": "work",
+      "blurb": "Get clear, get current, get creative: David Allen’s weekly review from Getting Things Done.",
+      "playbook": {
+        "v": 1, "title": "Weekly review", "icon": "calendar", "area": "Work",
+        "sections": [
+          { "title": "Get clear", "steps": [
+            { "title": "Collect loose papers and notes", "note": "Receipts, sticky notes, the back of an envelope: into one inbox." },
+            { "title": "Empty your inboxes", "note": "Mail, messages, notes, downloads. Decide what each thing is and what the next action is; you don’t have to do it now." },
+            { "title": "Empty your head", "note": "Write down anything still on your mind: open loops, ideas, worries.", "timer": { "seconds": 600, "sound": "bell" } }
+          ] },
+          { "title": "Get current", "steps": [
+            { "title": "Go through your next actions", "note": "Tick off what’s done, drop what no longer matters." },
+            { "title": "Look back at last week’s calendar", "note": "Anything that left a follow-up, a thank-you or a thing to file?" },
+            { "title": "Look ahead at the next weeks’ calendar" },
+            { "title": "Check what you are waiting for", "note": "Replies, deliveries, things you handed on. Chase what is late." },
+            { "title": "Go through your projects", "note": "Each project should have at least one next action." }
+          ] },
+          { "title": "Get creative", "steps": [
+            { "title": "Look at your someday and maybe list", "note": "Move up what is ready to start; let go of what you’ll never do." },
+            { "title": "Note any new ideas or projects", "note": "The steps are Allen’s. Whether a weekly review makes people more productive has hardly been studied; those who keep one say it is what lets them trust the rest of their lists." }
+          ] }
+        ],
+        "schedule": { "every": "week", "interval": 1, "anchor": "2026-11-27T15:00", "days": [5] }
+      }
+    },
+    {
+      "topic": "personal",
+      "featured": true,
+      "blurb": "A calm start: water, daylight, movement and one clear priority.",
+      "playbook": {
+        "v": 1, "title": "Morning ritual", "icon": "sun-horizon",
+        "sections": [
+          { "title": "Wake up", "steps": [
+            { "title": "Leave the phone for later", "note": "Start your own day before other people’s demands. Often advised, though the evidence is thin." },
+            { "title": "Drink a glass of water" },
+            { "title": "Make the bed", "note": "A small first win, if you like the feeling. That’s habit advice, not research." },
+            { "title": "Medication or vitamins", "note": "If you take any. Checking it off answers “did I take them?” later." }
+          ] },
+          { "title": "Body", "steps": [
+            { "title": "Get some daylight outside", "note": "Daylight in the morning helps set your body clock, which can help you sleep at night. The minutes often quoted (5 to 10 when it’s sunny, 15 to 20 when it’s cloudy) are popular advice; the evidence for exact amounts is modest.", "timer": { "seconds": 600, "sound": "soft" } },
+            { "title": "Move for a few minutes", "note": "Stretch, walk or work out.", "timer": { "seconds": 300, "sound": "chime" } },
+            { "title": "Breakfast with protein", "note": "About 25 to 30 g, e.g. eggs, yoghurt or quark. Protein tends to keep you full for longer; whether it cuts snacking later in the day, studies disagree." }
+          ] },
+          { "title": "Plan", "steps": [
+            { "title": "Look at today’s calendar" },
+            { "title": "Pick the one thing that matters most today", "note": "Write it down with when and where you’ll do it (“at 9:00, at my desk, I start on…”). Plans in that if-then form make follow-through more likely (Gollwitzer, 1999); for writing it down alone the evidence is thinner." }
+          ] }
+        ],
+        "schedule": { "every": "day", "interval": 1, "anchor": "2026-11-29T07:00" }
+      }
+    },
+    {
+      "topic": "personal",
+      "blurb": "Ten minutes on the first of the month: what went out, what is coming, what to keep.",
+      "playbook": {
+        "v": 1, "title": "Monthly money check", "icon": "piggy-bank",
+        "sections": [
+          { "title": "Look back", "steps": [
+            { "title": "Go through last month’s statements", "note": "Anything you don’t recognise? Ask your bank soon: the time to dispute a charge is limited." },
+            { "title": "Check subscriptions and recurring payments", "note": "Cancel what you no longer use." },
+            { "title": "Compare spending with your plan", "note": "Where did it go over, and was it worth it?", "optional": true }
+          ] },
+          { "title": "Look ahead", "steps": [
+            { "title": "Note bills and renewals due this month", "note": "Insurance, taxes, yearly fees: put the dates in your calendar." },
+            { "title": "Move money to savings", "note": "If you can. A standing order on payday does it for you." },
+            { "title": "File receipts and documents", "note": "The ones you may need for taxes, warranties or returns." }
+          ] }
+        ],
+        "schedule": { "every": "month", "interval": 1, "anchor": "2026-12-01T19:00" }
+      }
+    },
+    {
+      "topic": "home",
+      "featured": true,
+      "blurb": "Safety checks and the small jobs that keep things working.",
+      "playbook": {
+        "v": 1, "title": "Home maintenance", "icon": "toolbox", "area": "Home",
+        "sections": [
+          { "title": "Safety", "steps": [
+            { "title": "Test the smoke alarms", "note": "Press the test button on each one until it beeps. Fire services advise testing monthly. Replace an alarm 10 years after the date printed on it." },
+            { "title": "Test the carbon monoxide alarm", "note": "If you have one. Replace it after 5 to 7 years, or by the date printed on it." },
+            { "title": "Check the fire extinguisher", "note": "The needle should be in the green." },
+            { "title": "Test the safety switches", "note": "Outlets or the switch in the fuse box with a T or Test button: press it, it should cut the power at once, then switch it back on." }
+          ] },
+          { "title": "Water and air", "steps": [
+            { "title": "Look under the sinks and around the toilets for leaks", "note": "Drips, damp spots, a toilet that keeps running." },
+            { "title": "Run water in drains you rarely use", "note": "Keeps the water seal in the pipe from drying out, which lets sewer smells in." },
+            { "title": "Descale showerheads and taps", "note": "Only where limescale shows. Vinegar or citric acid works.", "optional": true, "timer": { "seconds": 1800, "sound": "gong" } },
+            { "title": "Check the air filters", "note": "Ventilation, air conditioning or air purifier. A look each month; replace them when they look grey, usually every 1 to 3 months, more often with pets or allergies." }
+          ] },
+          { "title": "Kitchen and laundry", "steps": [
+            { "title": "Clean the dishwasher filter", "note": "Twist it out of the floor of the machine and rinse it under the tap. Experts advise once a month." },
+            { "title": "Clean the cooker hood filter", "note": "Monthly if you fry often; otherwise every third time is enough. Metal filters can go in the dishwasher.", "optional": true },
+            { "title": "Run the washing machine hot and wipe the door seal", "note": "An empty hot or cleaning cycle. Leave the door open between washes so it can dry." },
+            { "title": "Check the fridge door seals", "note": "Wipe them clean. They should close tightly all the way round." }
+          ] }
+        ],
+        "schedule": { "every": "month", "interval": 1, "anchor": "2026-11-29T10:00", "afterDone": true }
+      }
+    },
+    {
+      "topic": "home",
+      "blurb": "Sunday evening: put the home back in order and get Monday ready.",
+      "playbook": {
+        "v": 1, "title": "Sunday reset", "icon": "house", "area": "Home",
+        "sections": [
+          { "title": "Tidy", "steps": [
+            { "title": "Put things back where they live", "note": "One room at a time, until the timer ends.", "timer": { "seconds": 900, "sound": "soft" } },
+            { "title": "Run the dishwasher and clear the sink" },
+            { "title": "Take out the trash and recycling" },
+            { "title": "Water the plants", "optional": true }
+          ] },
+          { "title": "The week ahead", "steps": [
+            { "title": "Look at the week’s calendar", "note": "Appointments, birthdays, anything that needs buying or preparing." },
+            { "title": "Plan a few dinners and write the shopping list" },
+            { "title": "Lay out what Monday morning needs", "note": "Bag, keys, clothes, lunch." },
+            { "title": "Charge phone, laptop and headphones" }
+          ] }
+        ],
+        "schedule": { "every": "week", "interval": 1, "anchor": "2026-11-29T18:00", "days": [0] }
+      }
+    },
+    {
+      "topic": "travel",
+      "blurb": "Pack and leave the home in order.",
+      "playbook": {
+        "v": 1, "title": "Weekend trip", "icon": "suitcase",
+        "sections": [
+          { "title": "Day before", "steps": [
+            { "title": "Check the weather" },
+            { "title": "Charge phone and headphones" },
+            { "title": "Download offline maps" }
+          ] },
+          { "title": "Pack", "steps": [
+            { "title": "Clothes for two days" },
+            { "title": "Toothbrush and toiletries" },
+            { "title": "Chargers" },
+            { "title": "Something to read" }
+          ] },
+          { "title": "Leaving", "steps": [
+            { "title": "Water the plants" },
+            { "title": "Take out the trash" },
+            { "title": "Close the windows" },
+            { "title": "Keys, wallet, phone" }
+          ] }
+        ]
+      }
+    },
+    {
+      "topic": "travel",
+      "blurb": "The car, the papers and the breaks, before you set off.",
+      "playbook": {
+        "v": 1, "title": "Before a long drive", "icon": "car",
+        "sections": [
+          { "title": "The car", "steps": [
+            { "title": "Check tyre pressure and tread", "note": "With the tyres cold, to the pressures in the door frame or the manual; a full load may need more." },
+            { "title": "Check the lights and wipers" },
+            { "title": "Check the oil and washer fluid" },
+            { "title": "Fill up or charge" }
+          ] },
+          { "title": "The trip", "steps": [
+            { "title": "Look at the route and the traffic" },
+            { "title": "Licence, registration and insurance papers", "note": "And a vignette or toll tag where the route needs one." },
+            { "title": "Water and snacks within reach" },
+            { "title": "Plan the breaks", "note": "The UK Highway Code advises a break of at least 15 minutes every two hours." }
+          ] }
+        ]
+      }
+    }
+  ]
+}

@@ -348,3 +348,78 @@ footer .label a:hover { color: var(--text); }
 .apply .button { border: 0; cursor: pointer; margin: 0.25rem 0 1rem; }
 .apply .note { font-size: 1.05rem; }
 @media (max-width: 30rem) { .apply { padding: 1.25rem 1rem 1.5rem; } }
+
+/* Reverun playbooks: a card per playbook (the catalogue and the home page), written by tools/playbooks.mjs. */
+.pb-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); gap: 1rem; }
+.pb {
+  position: relative; display: flex; flex-direction: column; gap: 0.35rem; margin: 0;
+  padding: 1.35rem 1.4rem 1.25rem; background: var(--panel); border: 1px solid var(--hairline); border-radius: 0.75rem;
+  transition: border-color .15s ease;
+}
+.pb[hidden] { display: none; }
+.pb:hover, .pb:focus-within { border-color: var(--accent); }
+.pb-icon {
+  width: 3rem; height: 3rem; padding: 0.6rem; margin-bottom: 0.65rem; flex: none;
+  border: 1px solid var(--hairline); border-radius: 0.8rem; background: var(--ground); fill: currentColor;
+}
+.pb-title { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 1.65rem; line-height: 1.15; margin: 0; text-wrap: balance; }
+.pb-title a { text-decoration: none; }
+/* The whole card is the link; the title carries its name. */
+.pb-title a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.pb-title a:focus-visible { outline: none; }
+.pb:has(.pb-title a:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+.pb-blurb { margin: 0; color: var(--muted); font-weight: 500; font-size: 1.15rem; line-height: 1.45; text-wrap: pretty; }
+.pb-facts { margin: 0.35rem 0 0; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.06em; line-height: 1.6; color: var(--muted); }
+.pb-add {
+  margin-top: auto; padding-top: 1rem; font-family: var(--mono); font-size: 0.75rem; font-weight: 500;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent);
+}
+.pb-add .arrow { display: inline-block; transition: transform .15s ease; }
+.pb:hover .pb-add .arrow { transform: translateX(3px); }
+
+/* On the home page: three of them under the Reverun section's points. */
+.starters { margin: 0 0 2.75rem; }
+.starters h3 { font-family: var(--serif); font-weight: 600; font-size: 1.6rem; line-height: 1.2; margin: 0.6rem 0 0.25rem; }
+.starters > p:not(.label) { margin: 0 0 1.5rem; color: var(--muted); font-weight: 500; font-size: 1.2rem; }
+.starters .pb-list { margin-bottom: 1.5rem; }
+.starters .pb-title { font-size: 1.5rem; }
+
+/* The catalogue page. */
+.catalog { padding: clamp(3rem, 8vw, 5.5rem) 0 clamp(4rem, 9vw, 6rem); }
+.catalog-head { max-width: 42rem; margin-bottom: 2.5rem; }
+.catalog-head .label a { text-decoration: none; }
+.catalog-head .label a:hover { color: var(--text); }
+.catalog h1 {
+  font-family: var(--serif); font-style: italic; font-weight: 400;
+  font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.05; margin: 1rem 0 1rem; text-wrap: balance;
+}
+.catalog .summary {
+  font-style: italic; font-size: clamp(1.35rem, 2.4vw, 1.6rem); line-height: 1.45; text-wrap: pretty;
+  padding-left: 1rem; border-left: 2px solid var(--accent); margin: 0;
+}
+.filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1.25rem 2.5rem; margin: 0 0 1.75rem; }
+.filters[hidden] { display: none; }
+.filters .count { flex-basis: 100%; }
+.chips { border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.chips legend { padding: 0; margin-bottom: 0.65rem; }
+.chips label { position: relative; cursor: pointer; }
+.chips input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.chips span {
+  display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0.4rem 1rem;
+  font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
+  border: 1px solid var(--hairline); border-radius: 999px; transition: color .15s ease, border-color .15s ease, background-color .15s ease;
+}
+.chips label:hover span { color: var(--text); border-color: var(--muted); }
+.chips input:checked + span { color: var(--ground); background: var(--text); border-color: var(--text); }
+.chips input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 3px; }
+.catalog .empty { margin: 1rem 0 0; font-style: italic; color: var(--muted); }
+.catalog .empty[hidden] { display: none; }
+.catalog .empty button { background: none; border: 0; padding: 0; margin-left: 0.5rem; cursor: pointer; font-style: normal; }
+.catalog-foot { max-width: 42rem; margin-top: 3.5rem; }
+.catalog-foot h2 {
+  font-family: var(--serif); font-weight: 600; font-size: 1.6rem; line-height: 1.2;
+  margin: 2.5rem 0 0.75rem; padding-top: 2rem; border-top: 1px solid var(--hairline);
+}
+.catalog-foot p { margin: 0 0 1em; text-wrap: pretty; }
+.catalog-foot a { text-decoration-color: var(--accent); text-underline-offset: 0.2em; }
+.catalog-foot a:hover { color: var(--accent); }

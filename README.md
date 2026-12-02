@@ -14,6 +14,16 @@ the repository root (`CNAME`).
   names the paths); otherwise the page reads the playbook in the browser, lists its steps and offers "Open in Reverun"
   (`reverun://add#…`) and the beta. `.nojekyll` lets GitHub Pages serve `.well-known/`, which Jekyll would leave out.
   Android needs `.well-known/assetlinks.json` with the app's signing certificate (SHA-256) once there is an Android build.
+- `reverun/playbooks/`: the catalogue of playbooks to start from, with filters by topic and by how often (kept in
+  the address, `?topic=work&often=daily`). Each card links to `reverun/add/#<playbook>`; three marked `featured` also
+  show in the Reverun section of the home page. The cards are written from `reverun/playbooks/catalog.json` by
+  `node tools/playbooks.mjs` (plain Node, no packages), which rewrites only the regions between
+  `<!-- generated: … -->` and `<!-- /generated: … -->` in both pages; `--check` says whether they are current.
+  To add a playbook: in Reverun, Share playbook, copy the link (or the `href` of the embed code) into a new entry
+  with a `topic`, a one-line `blurb` and `"link"`, and run the tool. A `"playbook"` written out in the share format
+  (`src/domain/sharing.ts` in the app) is packed by the tool instead. Icons come from the app: when an entry uses a
+  new one, run `node tools/playbooks.mjs --icons ../playbooks/src/design/playbookIcons.ts` (writes
+  `reverun/playbooks/icons.json`, Phosphor Icons, MIT).
 - `favicon.svg`, `favicon.ico`, `apple-touch-icon-180.png`: tab and home-screen icons.
 - `assets/brand/`: the logo pack v1 (marks, lockups, colours and rules in `README.txt`).
 - `assets/minute-studio.png`, `assets/reverun.png`: the products' app icons.
