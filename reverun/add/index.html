@@ -156,6 +156,17 @@
     return seconds % 60 === 0 ? seconds / 60 + ' min' : Math.floor(seconds / 60) + ' min ' + (seconds % 60) + ' s';
   }
 
+  // A link in a description, [short text](address), reads as its short text (as in the app). Not a link here:
+  // what a shared playbook holds is untrusted, so this page opens nothing from it.
+  var NAMED_LINK = /\[([^\]\n]+)\]\(((?:[^\s()]|\([^\s()]*\))+)\)/g;
+  function readable(text) {
+    return text.replace(NAMED_LINK, function (whole, label, address) {
+      var scheme = /^([a-z][a-z0-9+.-]*):(?!\d)/i.exec(address);
+      var web = scheme ? /^https?$/i.test(scheme[1]) : /^[^\/?#]+\.[^\/?#]+/.test(address);
+      return web && label.trim() ? label.trim() : whole;
+    });
+  }
+
   function show(p) {
     var title = String(p.title || 'Untitled');
     document.title = title + ' \u00b7 a playbook for Reverun';
@@ -173,7 +184,7 @@
         if (step.optional) t.appendChild(el('span', 'tag', 'If needed'));
         if (step.timer && step.timer.seconds > 0) t.appendChild(el('span', 'tag', minutes(step.timer.seconds)));
         body.appendChild(t);
-        if (step.note) body.appendChild(el('span', 'more', String(step.note)));
+        if (step.note) body.appendChild(el('span', 'more', readable(String(step.note))));
         li.appendChild(body);
         list.appendChild(li);
       });
