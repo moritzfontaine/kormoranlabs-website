@@ -8,7 +8,16 @@
   <icon>https://www.kormoranlabs.com/favicon.svg</icon>
   <author><name>Kormoran Labs</name></author>
   <!-- Newest first. Move <updated> here to the newest entry's date. -->
-  <updated>2026-11-25T18:00:00Z</updated>
+  <updated>2026-12-03T12:00:00Z</updated>
+
+  <entry>
+    <title>Reverun is in public beta</title>
+    <id>https://www.kormoranlabs.com/blog/reverun-public-beta/</id>
+    <link rel="alternate" type="text/html" href="https://www.kormoranlabs.com/blog/reverun-public-beta/"/>
+    <published>2026-12-03T12:00:00Z</published>
+    <updated>2026-12-03T12:00:00Z</updated>
+    <summary>Reverun, our app for the checklists you repeat, is now open to anyone on iPhone and iPad through TestFlight. What it does, what we would like to hear, and how to join.</summary>
+  </entry>
 
   <entry>
     <title>Brilliant courses, terrible classrooms</title>
