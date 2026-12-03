@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reverun Beta</title>
-<meta name="description" content="Test Reverun before its release: ask for a TestFlight invitation for iPhone and iPad.">
+<meta name="description" content="Test Reverun before its release: join the TestFlight beta on iPhone and iPad.">
 <meta name="theme-color" content="#07090D" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#E9E6DF" media="(prefers-color-scheme: light)">
 <link rel="canonical" href="https://www.kormoranlabs.com/reverun/beta/">
@@ -53,62 +53,28 @@
   <div class="wrap">
     <p class="label">Reverun &middot; <span class="eye">Beta</span></p>
     <h1>Test Reverun before it's out.</h1>
-    <p class="summary">Reverun is in testing on iPhone and iPad through Apple's TestFlight. Tell us where to send your invitation and what you'd use it for.</p>
+    <p class="summary">Reverun is in testing on iPhone and iPad through Apple's TestFlight. Anyone can join: open the link on the device you'll test on.</p>
+    <p class="open"><a class="button" href="https://testflight.apple.com/join/Brxy7r1W">Join on TestFlight <span class="arrow" aria-hidden="true">&rarr;</span></a></p>
     <p>Testers get each new version before anyone else, and what they tell us goes straight into the next one.</p>
 
-    <form class="apply" id="beta-form" action="mailto:write@kormoranlabs.com?subject=Reverun%20beta%20application" method="post" enctype="text/plain">
-      <div class="field">
-        <label for="beta-email">Email address for your invitation</label>
-        <p class="hint" id="beta-email-hint">TestFlight sends your invitation here. Open it on the iPhone or iPad you'll test on.</p>
-        <input id="beta-email" name="email" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" required aria-describedby="beta-email-hint">
-      </div>
-      <fieldset class="field choices" id="beta-devices" aria-describedby="beta-devices-hint">
-        <legend>Which devices would you test on?</legend>
-        <p class="hint" id="beta-devices-hint">Choose all that apply. The test runs on iPhone and iPad for now; on Android, we'll write to you when it can be tested there.</p>
-        <label><input type="checkbox" name="device" value="iPhone"> iPhone</label>
-        <label><input type="checkbox" name="device" value="iPad"> iPad</label>
-        <label><input type="checkbox" name="device" value="Android"> Android phone or tablet</label>
-      </fieldset>
-      <div class="field">
-        <label for="beta-use">How do you see yourself using Reverun?</label>
-        <p class="hint" id="beta-use-hint">The routines or checklists you'd put in it: a morning ritual, a shutdown, packing, maintenance, work procedures&hellip;</p>
-        <textarea id="beta-use" name="use" rows="5" required aria-describedby="beta-use-hint"></textarea>
-      </div>
-      <button class="button" type="submit">Write my application <span class="arrow" aria-hidden="true">&rarr;</span></button>
-      <p class="note" id="beta-status" role="status" aria-live="polite">Sending opens your own mail app with the message ready, so you see everything before it goes. Nothing is sent from this page.</p>
-    </form>
+    <h2>How to join</h2>
+    <ol>
+      <li>On your iPhone or iPad, install <a href="https://apps.apple.com/app/testflight/id899247664">TestFlight</a> from the App Store.</li>
+      <li>Open the <a href="https://testflight.apple.com/join/Brxy7r1W">invitation link</a> on the same device, then tap <em>Accept</em> and <em>Install</em>.</li>
+      <li>Open Reverun from your home screen. TestFlight tells you when there is a new version.</li>
+    </ol>
+    <p class="note">Reading this on a computer? Send the link to your phone, or open this page there: kormoranlabs.com/reverun/beta.</p>
 
-    <p>No mail app on this device? Write to <a href="mailto:write@kormoranlabs.com?subject=Reverun%20beta%20application">write@kormoranlabs.com</a> with the same answers. We use your address only to invite you and to talk about the test; how TestFlight handles your data is in the <a href="/reverun/privacy/#beta-testing">privacy policy</a>.</p>
+    <h2>Telling us what you think</h2>
+    <p>Take a screenshot in Reverun and tap <em>Share Beta Feedback</em>, or open Reverun in TestFlight and choose <em>Send Beta Feedback</em>. If Reverun closes unexpectedly, TestFlight asks what you were doing: a sentence helps a lot. Longer thoughts are welcome at <a href="mailto:write@kormoranlabs.com?subject=Reverun%20beta">write@kormoranlabs.com</a>.</p>
+    <p>Reverun Full is free while you test: Apple doesn't charge for purchases in a TestFlight version.</p>
+
+    <h2>On Android?</h2>
+    <p>The test runs on iPhone and iPad for now. <a href="mailto:write@kormoranlabs.com?subject=Reverun%20on%20Android">Write to us</a> and we'll tell you when it can be tested on Android.</p>
+
+    <p class="note">If you join through the link, Apple doesn't show us your email address. What TestFlight shares with us is in the <a href="/reverun/privacy/#beta-testing">privacy policy</a>.</p>
   </div>
 </main>
-
-<script>
-(function () {
-  var form = document.getElementById('beta-form');
-  var status = document.getElementById('beta-status');
-  form.addEventListener('change', function (event) {
-    if (event.target.name === 'device') form.querySelector('input[name="device"]').setCustomValidity('');
-  });
-  form.addEventListener('submit', function (event) {
-    event.preventDefault();
-    var boxes = form.querySelectorAll('input[name="device"]');
-    var devices = Array.prototype.filter.call(boxes, function (box) { return box.checked; })
-      .map(function (box) { return box.value; });
-    boxes[0].setCustomValidity(devices.length ? '' : 'Choose at least one device.');
-    if (!form.reportValidity()) return;
-    var email = form.elements.email.value.trim();
-    var use = form.elements.use.value.trim();
-    var body = 'Email address for the invitation: ' + email + '\n\n' +
-      'Devices: ' + devices.join(', ') + '\n\n' +
-      'How I see myself using Reverun:\n' + use + '\n';
-    var href = 'mailto:write@kormoranlabs.com' +
-      '?subject=' + encodeURIComponent('Reverun beta application') +
-      '&body=' + encodeURIComponent(body);
-    window.location.href = href;
-    status.textContent = 'Your mail app should open now with the message ready. Press send there to apply. If nothing opened, write to write@kormoranlabs.com.';
-  });
-})();
-</script>
 
 <footer>
   <div class="wrap">
