@@ -152,8 +152,15 @@
     else rule = s.interval > 1 ? 'Every ' + s.interval + ' ' + UNITS[s.every][0] + 's' : UNITS[s.every][1];
     return time && !s.afterDone ? rule + ' at ' + time[1] : rule;
   }
-  function minutes(seconds) {
-    return seconds % 60 === 0 ? seconds / 60 + ' min' : Math.floor(seconds / 60) + ' min ' + (seconds % 60) + ' s';
+  // How long a timer runs, as the app says it: "5 min", "1 min 30 s", "2 h", "3 days".
+  function timerLength(seconds) {
+    var days = Math.floor(seconds / 86400), hours = Math.floor((seconds % 86400) / 3600);
+    var mins = Math.floor((seconds % 3600) / 60), rest = seconds % 60, parts = [];
+    if (days) parts.push(days + (days === 1 ? ' day' : ' days'));
+    if (hours) parts.push(hours + ' h');
+    if (mins) parts.push(mins + ' min');
+    if (rest) parts.push(rest + ' s');
+    return parts.join(' ');
   }
 
   // A link in a description, [short text](address), reads as its short text (as in the app). Not a link here:
@@ -182,7 +189,7 @@
         var li = el('li'), body = el('div');
         var t = el('span', 'title', String(step.title || 'Untitled step'));
         if (step.optional) t.appendChild(el('span', 'tag', 'If needed'));
-        if (step.timer && step.timer.seconds > 0) t.appendChild(el('span', 'tag', minutes(step.timer.seconds)));
+        if (step.timer && step.timer.seconds > 0) t.appendChild(el('span', 'tag', timerLength(step.timer.seconds)));
         body.appendChild(t);
         if (step.note) body.appendChild(el('span', 'more', readable(String(step.note))));
         li.appendChild(body);
