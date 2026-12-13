@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A checklist is a draft</title>
+<meta name="description" content="Checklists save lives in cockpits and operating rooms, and on a phone they go stale within a few trips. The difference is rarely the list. It is whether anyone changes it after using it.">
+<meta name="theme-color" content="#07090D" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#E9E6DF" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://www.kormoranlabs.com/blog/a-checklist-is-a-draft/">
+<link rel="alternate" type="application/atom+xml" title="Kormoran Labs blog" href="/blog/feed.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon-180.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A checklist is a draft">
+<meta property="og:description" content="Checklists save lives in cockpits and operating rooms, and on a phone they go stale within a few trips. The difference is rarely the list. It is whether anyone changes it after using it.">
+<meta property="og:url" content="https://www.kormoranlabs.com/blog/a-checklist-is-a-draft/">
+<meta property="og:image" content="https://www.kormoranlabs.com/blog/a-checklist-is-a-draft/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A hand-drawn young man at a kitchen table, smiling as he corrects a checklist in red pencil. Three earlier versions of the list are pinned to the wall behind him, and a green plant stands on the table.">
+<meta property="article:published_time" content="2026-12-13">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/cormorant-garamond-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <clipPath id="kl-water" clipPathUnits="userSpaceOnUse"><path clip-rule="evenodd" d="M0 127 H200 V200 H0 Z M 30 132.4 C 38 134.8 50 137.8 62 139 C 70 140.2 75 144.4 76 151.6 C 77 158.8 79 168.4 82 174.4 C 85 178.6 95 181 102 177.4 L 145 172.6 C 149 172 150 169.3 147 168.1 C 146 169.24 144 169.9 141 169.9 L 106 172.3 C 99 170.8 93 166 93 158.8 C 93 149.2 99 140.8 112 132.4 Z"/></clipPath>
+    <symbol id="kl-mark" viewBox="4 4 192 192">
+      <path style="fill:var(--moon)" d="M184.071 126 A88 88 0 1 0 15.929 126 L30 126 C 38 122 50 117 62 115 C 70 113 75 106 76 94 C 77 82 79 66 82 56 C 85 49 95 45 102 51 L 145 59 C 149 60 150 64.5 147 66.5 C 146 64.6 144 63.5 141 63.5 L 106 59.5 C 99 62 93 70 93 82 C 93 98 99 112 112 126 L184.071 126 Z"/>
+      <path style="fill:var(--moon)" clip-path="url(#kl-water)" d="M18.544 133.3 L181.456 133.3 A88 88 0 0 1 179.982 136.7 L20.018 136.7 A88 88 0 0 1 18.544 133.3 Z M21.874 140.5 L178.126 140.5 A88 88 0 0 1 176.497 143.5 L23.503 143.5 A88 88 0 0 1 21.874 140.5 Z M26.049 147.7 L173.951 147.7 A88 88 0 0 1 172.207 150.3 L27.793 150.3 A88 88 0 0 1 26.049 147.7 Z M31.225 154.9 L168.775 154.9 A88 88 0 0 1 166.96 157.1 L33.04 157.1 A88 88 0 0 1 31.225 154.9 Z M37.6 162.05 L162.4 162.05 A88 88 0 0 1 160.452 163.95 L39.548 163.95 A88 88 0 0 1 37.6 162.05 Z M45.637 169.2 L154.363 169.2 A88 88 0 0 1 152.262 170.8 L47.738 170.8 A88 88 0 0 1 45.637 169.2 Z M56.243 176.35 L143.757 176.35 A88 88 0 0 1 141.406 177.65 L58.594 177.65 A88 88 0 0 1 56.243 176.35 Z M72.22 183.5 L127.78 183.5 A88 88 0 0 1 124.571 184.5 L75.429 184.5 A88 88 0 0 1 72.22 183.5 Z"/>
+      <circle style="fill:var(--accent);fill-opacity:var(--eye-halo)" cx="96" cy="54.5" r="5.5"/>
+      <circle style="fill:var(--accent)" cx="96" cy="54.5" r="2.8"/>
+    </symbol>
+    <!-- Under 40 px: the simplified mark, no scanlines. -->
+    <symbol id="kl-mark-small" viewBox="-2 -2 204 204">
+      <path style="fill:var(--moon)" d="M184.071 126 A88 88 0 1 0 15.929 126 L30 126 C 38 122 50 117 62 115 C 70 113 75 106 76 94 C 77 82 79 66 82 56 C 85 49 95 45 102 51 L 145 59 C 149 60 150 64.5 147 66.5 C 146 64.6 144 63.5 141 63.5 L 106 59.5 C 99 62 93 70 93 82 C 93 98 99 112 112 126 L184.071 126 Z"/>
+      <path style="fill:var(--moon)" d="M18.834 134 A88 88 0 0 0 181.166 134 Z"/>
+      <circle style="fill:var(--accent)" cx="96" cy="54.5" r="5"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Kormoran Labs, home">
+      <svg class="mark" aria-hidden="true"><use href="#kl-mark"/></svg>
+      <span class="wordmark"><span class="k">Kormoran</span><span class="l">Labs</span></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="/#minute-studio">Minute Studio</a>
+      <a href="/#reverun">Reverun</a>
+      <a href="/blog/" aria-current="true">Blog</a>
+      <a href="/#feedback">Feedback</a>
+    </nav>
+  </div>
+</header>
+
+<main class="blog post">
+  <article class="wrap">
+    <p class="label"><a href="/blog/">Blog</a> &middot; <time datetime="2026-12-13">13 December 2026</time> &middot; Opinion</p>
+    <h1>A checklist is a draft</h1>
+    <p class="summary">Checklists save lives in cockpits and operating rooms, and on a phone they go stale within a few trips. The difference is rarely the list. It is whether anyone changes it after using it.</p>
+
+    <aside class="tldr" aria-labelledby="tldr-title">
+      <p class="label" id="tldr-title"><span class="eye">&#9679;</span>&nbsp; TL;DR</p>
+      <ul>
+        <li><strong>The evidence:</strong> a 19-item checklist nearly halved surgical deaths in eight hospitals. Made mandatory across Ontario, the same kind of list changed nothing measurable.</li>
+        <li><strong>The difference:</strong> a list works when the people using it make it their own and keep it true. A list nobody changes drifts away from what you actually do, and you learn to skim it.</li>
+        <li><strong>The habit:</strong> a short look back after each time. Debriefs improve performance by about a quarter on average.</li>
+        <li><strong>In Reverun:</strong> change anything during a run, for that run only. At the end, one question decides what the next run inherits, and you see it in red pencil before it is kept.</li>
+      </ul>
+    </aside>
+
+    <p>Somewhere on your phone there is a packing list. It was written before a trip a few years ago, from memory, on a good day. The first time, it saved you. By the fifth trip you skimmed it, skipped the lines that no longer applied, and one evening at the hotel you found out that the thing you forgot had never been on it.</p>
+    <p>That is not a failure of discipline. It is what happens to every list nobody changes.</p>
+
+    <h2>The list that came out of a crash</h2>
+    <p>On 30 October 1935, Boeing&rsquo;s Model 299, the prototype of the B-17, crashed on takeoff at Wright Field in Ohio. Both pilots died of their injuries. The Army board found that the elevator had still been locked, and that it was &ldquo;improbable that any pilot&rdquo; would have noticed in time. The answer was not more skill. Air Corps personnel wrote checklists for the crew to follow for takeoff, flight, before landing and after landing, and the airplane went on to be built more than 12,000 times.<sup><a href="#s1" id="r1">1</a></sup></p>
+    <p>Aviation has written checklists ever since, and has kept changing them. That second part is the one that tends to get left out.</p>
+
+    <h2>The same list, working and not</h2>
+    <p>In 2007 and 2008, eight hospitals in eight cities, from Seattle to Ifakara in Tanzania, introduced a 19-item checklist from the World Health Organization: a pause before anaesthesia, before the first cut and before the patient leaves the room. Among more than 7,600 patients, deaths fell from 1.5% to 0.8%, and complications from 11% to 7%.<sup><a href="#s2" id="r2">2</a></sup></p>
+    <p>Then Ontario made surgical checklists mandatory. Researchers compared operations in 101 hospitals in the three months before each one adopted its checklist and the three months after. Deaths went from 0.71% to 0.65%, complications from 3.86% to 3.82%: no significant change.<sup><a href="#s3" id="r3">3</a></sup></p>
+    <p>In an editorial beside the Ontario study, the patient-safety researcher Lucian Leape argued that a checklist works when it is adapted to the place, the work is reorganised around it and the whole team takes part; a list that arrives by decree may never really be used.<sup><a href="#s4" id="r4">4</a></sup> The WHO&rsquo;s own checklist says as much at the foot of the page: &ldquo;This checklist is not intended to be comprehensive. Additions and modifications to fit local practice are encouraged.&rdquo;<sup><a href="#s5" id="r5">5</a></sup></p>
+    <p>Researchers still argue about how much of the first result was the list and how much the attention that came with it. Either way, the lesson points in the same direction: a checklist is not a document you receive. It is one you keep working on.</p>
+
+    <h2>Why your own lists go stale</h2>
+    <p>A personal list has the same problem in miniature, with no hospital team to fix it. It is written once. Then real life starts correcting it, at the worst moment for writing anything down: at the door, in the car, at the hotel. You notice that &ldquo;Chargers&rdquo; should have said adapters too, that one step is pointless in summer, that the forecast matters for both days. You mean to fix the list later. Later, the list is in another app and the thought is gone.</p>
+    <p>So the list and what you actually do drift apart. Every line that no longer fits teaches you to skim, and a list you skim is a list that will one day let you down.</p>
+    <figure class="illustration">
+      <img src="red-pencil-desk.webp" width="1440" height="712" loading="lazy" decoding="async" alt="A hand-drawn young man at a kitchen table, smiling as he corrects a checklist in red pencil. Three earlier versions of the list are pinned to the wall behind him, and a green plant stands on the table.">
+      <figcaption>The list on the table is the one you will use next time. The ones on the wall are how it got there.</figcaption>
+    </figure>
+
+    <h2>Look back for two minutes</h2>
+    <p>Flight crews, surgical teams and armies close the loop in the same way: right after the job, a few minutes on what was supposed to happen, what did, and what to do differently next time. It works. Across 46 samples, debriefs like these improved performance by about a quarter on average, compared with the same work done without one.<sup><a href="#s6" id="r6">6</a></sup></p>
+    <p>The timing matters as much as the question. Right after a run you still remember which step was wrong and why. A week later you remember that something was off. And the answer needs somewhere to go, or the debrief stays a good intention.</p>
+    <p>Routines are also more forgiving than they feel. In a study of people taking up a daily habit, it took a median of 66 days for it to become automatic, anywhere from 18 to 254 depending on the person and the habit, and missing a single day made no real difference.<sup><a href="#s7" id="r7">7</a></sup> A routine is built over many repetitions. A list that gets a little better after each of them adds up.</p>
+
+    <h2>How a living checklist works in Reverun</h2>
+    <p><a href="/#reverun">Reverun</a> is built around that loop. A playbook is the list; a run is one time through it, with its own ticks, notes and changes. Here is one weekend trip, from the first run to the second.</p>
+    <ul class="screens">
+      <li>
+        <figure>
+          <div class="phone"><img src="run-adjusted.webp" width="393" height="852" loading="lazy" decoding="async" alt="A Weekend trip run, nine of twelve steps done. The step &ldquo;Clothes for two days&rdquo; now reads &ldquo;Clothes for the forecast&rdquo; and is marked Edited; a new step, Umbrella, is marked New."></div>
+          <figcaption class="label">1 &middot; During the run</figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure>
+          <div class="phone"><img src="wrap-up.webp" width="393" height="852" loading="lazy" decoding="async" alt="The wrap-up after the run. Under the title &ldquo;Next time, I&rsquo;d&hellip;&rdquo; the answer reads &ldquo;Leave 30 minutes earlier on Saturday&rdquo;. Below it, the question &ldquo;Use your edits next time?&rdquo; with &ldquo;Yes, update the playbook: 3 edits, marked in red below&rdquo; chosen."></div>
+          <figcaption class="label">2 &middot; Next time, I&rsquo;d&hellip;</figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure>
+          <div class="phone"><img src="red-pencil.webp" width="393" height="852" loading="lazy" decoding="async" alt="The next run as it will be, version 2. &ldquo;Clothes for two days&rdquo; is struck through with &ldquo;Clothes for the forecast&rdquo; written in red; a description is added to &ldquo;Check the weather&rdquo; and a new step, Umbrella, is added, each named in the margin."></div>
+          <figcaption class="label">3 &middot; In red pencil</figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure>
+          <div class="phone"><img src="last-time.webp" width="393" height="852" loading="lazy" decoding="async" alt="Run 2 of Weekend trip, nothing done yet. Above the first step, a note headed &ldquo;Last time, Run 1&rdquo; reads &ldquo;Leave 30 minutes earlier on Saturday&rdquo;."></div>
+          <figcaption class="label">4 &middot; The next run</figcaption>
+        </figure>
+      </li>
+    </ul>
+    <ol class="steps">
+      <li><strong>Change it while you are in it.</strong> Adjust changes the run in front of you: rename a step, add one, move one, give it a description or a timer, skip what doesn&rsquo;t apply today. The playbook stays as it was, so an odd day never rewrites your routine by accident.</li>
+      <li><strong>One sentence for next time.</strong> When you finish, the wrap-up asks &ldquo;Next time, I&rsquo;d&hellip;&rdquo;. What you write there is the first thing the next run shows you, under &ldquo;Last time&rdquo;, until you put it away.</li>
+      <li><strong>Decide in red pencil.</strong> Then one question: use your edits next time? Under it stands the next run itself, every edit marked in red and named in the margin: added, renamed, moved, removed. Tap a step to leave a single edit out. A step you skipped can be taken out of the playbook, but only if you choose to; one that keeps being skipped says so (&ldquo;Skipped in 3 of the last 4 runs&rdquo;).</li>
+      <li><strong>Every version kept, every run as it was.</strong> Yes saves a new version of the playbook. Finished runs never change afterwards: your history shows what you did with the list as it stood that day, and an earlier version can be opened and brought back.</li>
+    </ol>
+    <p>When nothing changed, the wrap-up takes a few seconds. When something did, the list is better the next time you open it, not on some evening when you finally get round to it.</p>
+
+    <h2>What we think a checklist owes you</h2>
+    <ul>
+      <li><strong>It can be changed in the moment,</strong> without being changed for good.</li>
+      <li><strong>It asks what should be better</strong> while you still remember.</li>
+      <li><strong>It shows a change before it keeps it.</strong></li>
+      <li><strong>It brings back what you wrote</strong> when it matters: at the start of the next run.</li>
+      <li><strong>It stays short:</strong> a step that keeps being skipped gets the chance to leave.</li>
+      <li><strong>It keeps what happened as it happened,</strong> so you can see how the list got where it is.</li>
+    </ul>
+    <p>Reverun is in public beta on iPhone and iPad, and two playbooks of your own are free for good: enough to try this with the routine you repeat most. Pick the list that last let you down, or <a href="/reverun/playbooks/">start from one in the catalogue</a>, run it a few times, and tell us whether it got better: <a href="mailto:write@kormoranlabs.com?subject=A%20checklist%20is%20a%20draft">write@kormoranlabs.com</a>.</p>
+    <p class="open"><a class="button" href="/reverun/beta/">Join the beta <span class="arrow" aria-hidden="true">&rarr;</span></a></p>
+
+    <section class="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title">Sources</h2>
+      <ol>
+        <li id="s1">Walter J. Boyne, &ldquo;The Checklist&rdquo;, <cite>Air &amp; Space Forces Magazine</cite>, August 2013. <a href="https://www.airandspaceforces.com/article/0813checklist/" rel="noopener">airandspaceforces.com</a> <a class="back" href="#r1" aria-label="Back to the text">&uarr;</a></li>
+        <li id="s2">Haynes, Weiser, Berry et al., &ldquo;A surgical safety checklist to reduce morbidity and mortality in a global population&rdquo;, <cite>New England Journal of Medicine</cite> 360 (2009). <a href="https://doi.org/10.1056/NEJMsa0810119" rel="noopener">doi</a> <a class="back" href="#r2" aria-label="Back to the text">&uarr;</a></li>
+        <li id="s3">Urbach, Govindarajan, Saskin, Wilton &amp; Baxter, &ldquo;Introduction of surgical safety checklists in Ontario, Canada&rdquo;, <cite>New England Journal of Medicine</cite> 370 (2014). <a href="https://doi.org/10.1056/NEJMsa1308261" rel="noopener">doi</a> <a class="back" href="#r3" aria-label="Back to the text">&uarr;</a></li>
+        <li id="s4">Lucian L. Leape, &ldquo;The checklist conundrum&rdquo;, <cite>New England Journal of Medicine</cite> 370 (2014). <a href="https://doi.org/10.1056/NEJMe1315851" rel="noopener">doi</a> <a class="back" href="#r4" aria-label="Back to the text">&uarr;</a></li>
+        <li id="s5">World Health Organization, <cite>Implementation Manual: WHO Surgical Safety Checklist 2009</cite>, which prints the checklist with this note. <a href="https://www.who.int/publications/i/item/9789241598590" rel="noopener">who.int</a> <a class="back" href="#r5" aria-label="Back to the text">&uarr;</a></li>
+        <li id="s6">Tannenbaum &amp; Cerasoli, &ldquo;Do team and individual debriefs enhance performance? A meta-analysis&rdquo;, <cite>Human Factors</cite> 55 (2013): about 25% on average (d = 0.67). <a href="https://doi.org/10.1177/0018720812448394" rel="noopener">doi</a> <a class="back" href="#r6" aria-label="Back to the text">&uarr;</a></li>
+        <li id="s7">Lally, van Jaarsveld, Potts &amp; Wardle, &ldquo;How are habits formed: Modelling habit formation in the real world&rdquo;, <cite>European Journal of Social Psychology</cite> 40 (2010). <a href="https://doi.org/10.1002/ejsp.674" rel="noopener">doi</a> <a class="back" href="#r7" aria-label="Back to the text">&uarr;</a></li>
+      </ol>
+      <p class="credit">Illustration made with an image model (FLUX) for this post. Screens from the current Reverun beta.</p>
+    </section>
+
+    <p class="post-back label"><a href="/blog/">&larr; All posts</a></p>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Kormoran Labs, home">
+      <svg class="mark" aria-hidden="true"><use href="#kl-mark-small"/></svg>
+      <span class="wordmark"><span class="k">Kormoran</span><span class="l">Labs</span></span>
+    </a>
+    <p class="label">&copy; 2026 Kormoran Labs &middot; <a href="mailto:write@kormoranlabs.com">write@kormoranlabs.com</a> &middot; <a href="/blog/">Blog</a> &middot; <a href="/reverun/support/">Reverun support</a> &middot; <a href="/reverun/privacy/">Reverun privacy</a> &middot; <a href="/legal/">Legal notice</a></p>
+  </div>
+</footer>
+</body>
+</html>

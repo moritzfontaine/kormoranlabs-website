@@ -332,6 +332,13 @@ footer .label a:hover { color: var(--text); }
 /* A call to act on its own line: the beta page, a post. */
 .legal .open, .post .open { margin: 1.75rem 0 1.5rem; }
 
+/* Product screens in a post: a sequence, allowed a little wider than the text; numbered steps under it. */
+.post .screens { max-width: 54rem; margin: 2rem 0 1.75rem; }
+.post .screens li { margin: 0; }
+.post ol.steps { margin: 0 0 1em; padding-left: 1.4em; }
+.post ol.steps li { margin: 0 0 0.6em; text-wrap: pretty; }
+.post ol.steps li::marker { color: var(--accent); font-family: var(--mono); font-size: 0.8em; }
+
 /* Reverun playbooks: a card per playbook (the catalogue and the home page), written by tools/playbooks.mjs. */
 .pb-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); gap: 1rem; }
 .pb {
