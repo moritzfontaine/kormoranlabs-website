@@ -338,6 +338,12 @@ footer .label a:hover { color: var(--text); }
 .post ol.steps { margin: 0 0 1em; padding-left: 1.4em; }
 .post ol.steps li { margin: 0 0 0.6em; text-wrap: pretty; }
 .post ol.steps li::marker { color: var(--accent); font-family: var(--mono); font-size: 0.8em; }
+/* Playbook cards in a post (the catalogue's): no list indent, and the card's own spacing. */
+.post h3.try { font-family: var(--serif); font-weight: 600; font-size: 1.3rem; line-height: 1.2; margin: 2rem 0 0.5rem; }
+.post .pb-list { padding: 0; margin: 1.25rem 0 2rem; }
+.post .pb-list li { margin: 0; }
+.post .pb p { margin: 0; }
+.post .pb .pb-facts { margin-top: 0.35rem; }
 
 /* Reverun playbooks: a card per playbook (the catalogue and the home page), written by tools/playbooks.mjs. */
 .pb-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); gap: 1rem; }
