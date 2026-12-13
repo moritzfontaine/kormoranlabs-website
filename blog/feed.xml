@@ -8,7 +8,16 @@
   <icon>https://www.kormoranlabs.com/favicon.svg</icon>
   <author><name>Kormoran Labs</name></author>
   <!-- Newest first. Move <updated> here to the newest entry's date. -->
-  <updated>2026-12-03T12:00:00Z</updated>
+  <updated>2026-12-13T12:00:00Z</updated>
+
+  <entry>
+    <title>A checklist is a draft</title>
+    <id>https://www.kormoranlabs.com/blog/a-checklist-is-a-draft/</id>
+    <link rel="alternate" type="text/html" href="https://www.kormoranlabs.com/blog/a-checklist-is-a-draft/"/>
+    <published>2026-12-13T12:00:00Z</published>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>Checklists save lives in cockpits and operating rooms, and on a phone they go stale within a few trips. The difference is rarely the list. It is whether anyone changes it after using it. What the research says, and how a living checklist works in Reverun.</summary>
+  </entry>
 
   <entry>
     <title>Reverun is in public beta</title>
