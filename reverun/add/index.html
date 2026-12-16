@@ -163,13 +163,14 @@
     return parts.join(' ');
   }
 
-  // A link in a description, [short text](address), reads as its short text (as in the app). Not a link here:
-  // what a shared playbook holds is untrusted, so this page opens nothing from it.
+  // A link in a description, [short text](address), reads as its short text (as in the app): a web address, or a
+  // note in an Obsidian vault (obsidian://open?...). Not a link here: what a shared playbook holds is untrusted, so
+  // this page opens nothing from it.
   var NAMED_LINK = /\[([^\]\n]+)\]\(((?:[^\s()]|\([^\s()]*\))+)\)/g;
   function readable(text) {
     return text.replace(NAMED_LINK, function (whole, label, address) {
       var scheme = /^([a-z][a-z0-9+.-]*):(?!\d)/i.exec(address);
-      var web = scheme ? /^https?$/i.test(scheme[1]) : /^[^\/?#]+\.[^\/?#]+/.test(address);
+      var web = scheme ? /^https?$/i.test(scheme[1]) || /^obsidian:\/\/open\?\S+$/i.test(address) : /^[^\/?#]+\.[^\/?#]+/.test(address);
       return web && label.trim() ? label.trim() : whole;
     });
   }
