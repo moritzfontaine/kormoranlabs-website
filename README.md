@@ -24,6 +24,7 @@ the repository root (`CNAME`).
   (`src/domain/sharing.ts` in the app) is packed by the tool instead. Icons come from the app: when an entry uses a
   new one, run `node tools/playbooks.mjs --icons ../playbooks/src/design/playbookIcons.ts` (writes
   `reverun/playbooks/icons.json`, Phosphor Icons, MIT).
+- `reverun/icloud-test/`: a temporary, unlisted test page (can a browser use Reverun's iCloud data?). Remove it once answered.
 - `favicon.svg`, `favicon.ico`, `apple-touch-icon-180.png`: tab and home-screen icons.
 - `assets/brand/`: the logo pack v1 (marks, lockups, colours and rules in `README.txt`).
 - `assets/minute-studio.png`, `assets/reverun.png`: the products' app icons.

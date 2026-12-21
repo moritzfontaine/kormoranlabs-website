@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<!-- A throwaway test for Reverun's developers: can a browser use the iCloud data the app syncs with?
+     Nothing links here. Remove it once answered. Also in the app's repository: scripts/cloudkit-web-test.cjs -->
+<title>Reverun: iCloud in a browser</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 44rem; margin: 2rem auto; padding: 0 1rem; }
+  input, select { font: inherit; width: 100%; box-sizing: border-box; padding: .4rem; }
+  button { font: inherit; padding: .4rem .8rem; margin: .5rem .4rem 0 0; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; border: 1px solid; padding: 1rem; min-height: 6rem; }
+</style>
+<h1>iCloud in a browser</h1>
+<p>A test for Reverun's developers. What you enter goes to Apple only. <span id="mode"></span></p>
+<label for="env">iCloud environment</label>
+<select id="env">
+  <option value="development">Development: the whole test</option>
+  <option value="production">Production: only reads, writes nothing</option>
+</select>
+<h2>1. API token</h2>
+<label for="token">From CloudKit Console, made for the environment above. It stays in this browser.</label>
+<input id="token" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+<h2>2. Sign in</h2>
+<p id="who">Not signed in.</p>
+<button id="here">Sign in on this page</button>
+<button id="window">Sign in in a window</button>
+<button id="out">Forget token and sign-in</button>
+<h2>3. Test</h2>
+<button id="run">Run the test</button>
+<button id="copy">Copy the results</button>
+<pre id="log" aria-live="polite"></pre>
+<script>
+const ENV = localStorage.getItem('reverun-test-env') === 'production' ? 'production' : 'development';
+const BASE = 'https://api.apple-cloudkit.com/database/1/iCloud.app.reverun/' + ENV + '/';
+const API = 'reverun-test-api-token-' + ENV;
+const SESSION = 'reverun-test-session-' + ENV;
+const $ = (id) => document.getElementById(id);
+const say = (line) => { $('log').textContent += line + '\n'; };
+const check = (ok, what, more) => { say((ok ? 'PASS  ' : 'FAIL  ') + what + (more ? ': ' + more : '')); return ok; };
+
+$('mode').textContent = 'This browser ' + (self.crossOriginIsolated ? 'isolates the page.' : 'does not isolate the page (expected here).');
+$('env').value = ENV;
+$('env').onchange = () => { localStorage.setItem('reverun-test-env', $('env').value); location.reload(); };
+$('token').value = localStorage.getItem(API) || '';
+$('token').oninput = () => localStorage.setItem(API, $('token').value.trim());
+
+// Back from Apple with a sign-in: keep it and take it out of the address.
+const back = new URLSearchParams(location.search);
+const brought = back.get('ckWebAuthToken') || back.get('ckSession');
+if (brought) {
+  localStorage.setItem(SESSION, brought.replace(/ /g, '+'));
+  history.replaceState(null, '', location.pathname);
+}
+
+class CloudError extends Error {
+  constructor(status, body) {
+    super(status + ' ' + (body.serverErrorCode || '') + ' ' + (body.reason || ''));
+    this.code = body.serverErrorCode;
+    this.redirectURL = body.redirectURL;
+  }
+}
+
+/** One request at a time: every answer brings the sign-in to use for the next one. */
+async function ask(path, body) {
+  const api = localStorage.getItem(API);
+  if (!api) throw new Error('Paste the API token first.');
+  const session = localStorage.getItem(SESSION);
+  const url = BASE + path + '?ckAPIToken=' + encodeURIComponent(api) + (session ? '&ckWebAuthToken=' + encodeURIComponent(session) : '');
+  const res = await fetch(url, body ? { method: 'POST', headers: { 'content-type': 'text/plain' }, body: JSON.stringify(body) } : {});
+  const json = await res.json();
+  const next = res.headers.get('x-apple-cloudkit-web-auth-token') || res.headers.get('x-apple-cloudkit-session') || json.ckWebAuthToken;
+  if (session && next) localStorage.setItem(SESSION, next);
+  if (!res.ok || json.serverErrorCode) throw new CloudError(res.status, json);
+  const failed = [...(json.records || []), ...(json.zones || [])].find((x) => x.serverErrorCode);
+  if (failed) throw new CloudError(res.status, failed);
+  return json;
+}
+
+/** Whether someone is signed in; if not, where to sign in. */
+async function caller() {
+  try {
+    await ask('public/users/caller');
+    $('who').textContent = 'Signed in.';
+    return { signedIn: true };
+  } catch (e) {
+    $('who').textContent = 'Not signed in.';
+    if (e.code === 'AUTHENTICATION_REQUIRED' && e.redirectURL) return { signedIn: false, url: e.redirectURL };
+    throw e;
+  }
+}
+
+const guarded = (work) => async () => {
+  const buttons = [...document.querySelectorAll('button')];
+  buttons.forEach((b) => { b.disabled = true; });
+  try { await work(); } catch (e) { say('STOPPED  ' + e.message); }
+  buttons.forEach((b) => { b.disabled = false; });
+};
+
+$('here').onclick = guarded(async () => {
+  localStorage.removeItem(SESSION);
+  const { url } = await caller();
+  if (url) location.assign(url);
+});
+
+$('window').onclick = guarded(async () => {
+  localStorage.removeItem(SESSION);
+  // Opened before the request, or the browser takes it for an unasked pop-up.
+  const popup = window.open('about:blank', '', 'width=640,height=640');
+  try {
+    const { url } = await caller();
+    if (!url) return;
+    if (!popup) throw new Error('The browser blocked the window.');
+    const message = new Promise((resolve) => {
+      const heard = (e) => {
+        const value = e.data && (e.data.ckWebAuthToken || e.data.ckSession);
+        if (!value) return;
+        localStorage.setItem(SESSION, value);
+        resolve('a message from the window');
+      };
+      const stored = (e) => { if (e.key === SESSION && e.newValue) resolve('the callback address'); };
+      addEventListener('message', heard);
+      addEventListener('storage', stored);
+      setTimeout(() => { removeEventListener('message', heard); removeEventListener('storage', stored); resolve(null); }, 180000);
+    });
+    popup.location.href = url;
+    say('Waiting for the window (up to 3 minutes) …');
+    const how = await message;
+    check(Boolean(how), 'Sign-in in a window', how ? 'came back by ' + how : 'nothing came back');
+    if (how) await caller();
+  } finally {
+    if (popup) popup.close();
+  }
+});
+
+$('out').onclick = () => { localStorage.removeItem(SESSION); localStorage.removeItem(API); $('token').value = ''; $('who').textContent = 'Not signed in.'; };
+
+const changes = async (zoneName, syncToken) => {
+  const asked = { zoneID: { zoneName }, desiredKeys: ['data'], resultsLimit: 200 };
+  if (syncToken) asked.syncToken = syncToken;
+  return (await ask('private/changes/zone', { zones: [asked] })).zones[0];
+};
+const save = (zoneName, recordName, recordType, fields) =>
+  ask('private/records/modify', { zoneID: { zoneName }, operations: [{ operationType: 'forceReplace', record: { recordName, recordType, fields } }] });
+const zone = (operationType, zoneName) => ask('private/zones/modify', { operations: [{ operationType, zone: { zoneID: { zoneName } } }] });
+
+/** A step on its own: one that fails doesn't keep the others from being tried. */
+const step = async (what, work) => {
+  try { return check(true, what, await work()); } catch (e) { return check(false, what, e.message); }
+};
+const must = (ok, why) => { if (!ok) throw new Error(why); };
+
+$('run').onclick = guarded(async () => {
+  $('log').textContent = '';
+  say(new Date().toISOString() + '  ' + navigator.userAgent);
+  say('Environment: ' + ENV + ', page isolated: ' + self.crossOriginIsolated);
+  if (!(await caller()).signedIn) throw new Error('Sign in first.');
+
+  await step('Read what the app wrote', async () => {
+    let cursor; let records = []; let more = true;
+    while (more) {
+      const got = await changes('Reverun', cursor);
+      records = records.concat(got.records || []);
+      cursor = got.syncToken; more = got.moreComing;
+    }
+    const mine = records.filter((r) => !r.deleted && r.recordType === 'Record');
+    must(mine.length, 'nothing to read: ' + (ENV === 'production' ? 'is iCloud sync on in Reverun, with this Apple Account?' : 'only a development build syncs here'));
+    // Counts only: nothing of what the records say goes into the results.
+    const readable = mine.filter((r) => { try { return Boolean(JSON.parse(r.fields.data.value)); } catch { return false; } });
+    must(readable.length === mine.length, readable.length + ' of ' + mine.length + ' records readable');
+    return mine.length + ' records, all readable';
+  });
+
+  if (ENV === 'production') { say('Done. Production is only read.'); return; }
+
+  const name = 'ReverunWebTest-' + Date.now();
+  if (!(await step('Make a zone for the test', () => zone('create', name)
+    .then(() => '')))) return;
+  try {
+    const text = JSON.stringify({ note: 'Grüße ✓ from a browser' });
+    let cursor;
+    await step('Write an encrypted record', async () => {
+      await save(name, 'webtest:1', 'Record', { data: { value: 'first', type: 'STRING', isEncrypted: true } });
+      cursor = (await changes(name)).syncToken;
+      return '';
+    });
+    await step('Overwrite it, and get only what changed', async () => {
+      await save(name, 'webtest:1', 'Record', { data: { value: text, type: 'STRING', isEncrypted: true } });
+      const got = await changes(name, cursor);
+      must(got.records.length === 1, got.records.length + ' records came back');
+      must(got.records[0].fields.data.value === text, 'it came back different');
+      return 'encrypted according to iCloud: ' + (got.records[0].fields.data.isEncrypted === true ? 'yes' : 'not said');
+    });
+    await step('Store a file and read it back', async () => {
+      const bytes = crypto.getRandomValues(new Uint8Array(50000));
+      const { tokens } = await ask('private/assets/upload', { zoneID: { zoneName: name }, tokens: [{ recordName: 'file:webtest', recordType: 'File', fieldName: 'asset' }] });
+      const sent = await (await fetch(tokens[0].url, { method: 'POST', body: new Blob([bytes]) })).json();
+      await save(name, 'file:webtest', 'File', { asset: { value: sent.singleFile, type: 'ASSETID' } });
+      const got = await ask('private/records/lookup', { zoneID: { zoneName: name }, records: [{ recordName: 'file:webtest' }] });
+      const url = got.records[0].fields.asset.value.downloadURL.replace('$' + '{f}', 'webtest');
+      const read = new Uint8Array(await (await fetch(url)).arrayBuffer());
+      must(read.length === bytes.length && read.every((b, i) => b === bytes[i]), 'it came back different');
+      return bytes.length + ' bytes';
+    });
+  } finally {
+    await step('Delete the test zone', () => zone('delete', name).then(() => ''));
+  }
+  say('Done.');
+});
+
+$('copy').onclick = () => navigator.clipboard.writeText($('log').textContent);
+
+if (localStorage.getItem(API) && localStorage.getItem(SESSION)) caller().catch((e) => say('STOPPED  ' + e.message));
+</script>
+</html>
